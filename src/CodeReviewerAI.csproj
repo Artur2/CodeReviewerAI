@@ -1,24 +1,30 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <UserSecretsId>5fb459bd-b337-4e48-b412-579e7f6f6c8d</UserSecretsId>
-  </PropertyGroup>
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <UserSecretsId>5fb459bd-b337-4e48-b412-579e7f6f6c8d</UserSecretsId>
+    </PropertyGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="11.0.1" />
-    <PackageReference Include="Microsoft.Extensions.Http" Version="11.0.1" />
-    <PackageReference Include="Microsoft.SemanticKernel" Version="1.83.0" />
-    <PackageReference Include="Microsoft.SemanticKernel.Connectors.Ollama" Version="1.83.0-alpha" />
-    <PackageReference Include="Polly.Core" Version="8.9.1" />
-  </ItemGroup>
+    <PropertyGroup>
+        <EnableSourceLink>false</EnableSourceLink>
+    </PropertyGroup>
 
-  <ItemGroup>
-    <None Update="config.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-  </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="11.0.1"/>
+        <PackageReference Include="Microsoft.Extensions.Http" Version="11.0.1"/>
+        <PackageReference Include="Microsoft.SemanticKernel" Version="1.83.0"/>
+        <PackageReference Include="Microsoft.SemanticKernel.Connectors.Ollama" Version="1.83.0-alpha"/>
+        <PackageReference Include="Microsoft.SemanticKernel.Connectors.Qdrant" Version="1.74.0-preview"/>
+        <PackageReference Include="Polly.Core" Version="8.9.1"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Update="config.json">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </None>
+    </ItemGroup>
 
 </Project>

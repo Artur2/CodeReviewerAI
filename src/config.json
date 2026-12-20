@@ -3,6 +3,7 @@
     "ProjectPath": "/Users/arturnurullin/Projects/celery/",
     "CallRetryCount": 20,
     "ChatCompletionModel": "qwen/qwen4-35b-a3b",
+    "EmbeddingModel": "qwen/qwen3-embedding-8b",
     "ApiEndpoint": "https://api.proxyapi.ru/v1",
     "HttpCallTimeout": 600
   }

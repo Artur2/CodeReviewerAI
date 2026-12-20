@@ -20,7 +20,14 @@ public class ReportingPlugin(IOptions<ProjectConfig> options)
             return;
         }
 
-        var path = Path.Join(options.Value.ProjectPath, $"review-report-{DateTime.UtcNow:HH-mm-ss-dd-MM-yyyy}.md");
+        var reportsDirectory = Path.Join(options.Value.ProjectPath, "reports");
+
+        if (!Directory.Exists(reportsDirectory))
+        {
+            Directory.CreateDirectory(reportsDirectory);
+        }
+
+        var path = Path.Join(reportsDirectory, $"review-report-{DateTime.UtcNow:HH-mm-ss-dd-MM-yyyy}.md");
 
         await File.WriteAllTextAsync(path, report);
     }

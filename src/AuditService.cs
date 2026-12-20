@@ -1,6 +1,8 @@
 using System;
+using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
+using Microsoft.Extensions.Options;
 using Microsoft.SemanticKernel;
 using Microsoft.SemanticKernel.ChatCompletion;
 using Microsoft.SemanticKernel.Connectors.OpenAI;
@@ -12,7 +14,8 @@ namespace CodeReviewerAI;
 public sealed class AuditService(
     Kernel kernel,
     IChatCompletionService chatCompletionService,
-    ProjectConfig config)
+    IOptions<ProjectConfig> options,
+    ReviewSearchService reviewSearchService)
 {
     public async Task RunAuditAsync()
     {
@@ -21,7 +24,7 @@ public sealed class AuditService(
             .AddRetry(new RetryStrategyOptions
             {
                 ShouldHandle = new PredicateBuilder().Handle<Exception>(),
-                MaxRetryAttempts = config.CallRetryCount,
+                MaxRetryAttempts = options.Value.CallRetryCount,
                 Delay = TimeSpan.FromSeconds(5),
                 BackoffType = DelayBackoffType.Exponential, // 2s, 4s, 8s
                 UseJitter = true, // Adds randomness to prevent synchronized retry spikes
@@ -33,6 +36,15 @@ public sealed class AuditService(
                 }
             })
             .Build();
+
+        var reportsDirectory = Path.Join(options.Value.ProjectPath, "reports");
+        var files = Directory.EnumerateFiles(reportsDirectory, "*.md", SearchOption.AllDirectories);
+
+        foreach (var file in files)
+        {
+            var data = await File.ReadAllTextAsync(file, cancellationTokenSource.Token);
+            await reviewSearchService.IndexAsync(file, data);
+        }
 
         var settings = new OpenAIPromptExecutionSettings()
         {
@@ -50,6 +62,7 @@ public sealed class AuditService(
                 Составь отчет о найденых утечках памяти, сформируй табличный отчет, с примерами кода.
                 Так же проверь ненужные .clone(), .unwrap(), импорты и пометь их как low level правки.  
                 Так же предлагай решения в виде кода.
+                Поищи, может были уже такие же замечания. Если были, улучши, либо оставь как есть, но пометь как дубликат.
                 Используй таблицы и указывай строки, где были замечания. Сохрани результат в markdown.
                 Отправь уведомление по завершению аудита и сохранения результата.");
 

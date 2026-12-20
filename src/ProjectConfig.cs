@@ -8,6 +8,8 @@ public class ProjectConfig
 
     public string ChatCompletionModel { get; set; } = null!;
 
+    public string EmbeddingModel { get; set; } = null!;
+
     public string ApiEndpoint { get; set; } = null!;
 
     public int HttpCallTimeout { get; set; }
