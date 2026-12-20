@@ -7,6 +7,8 @@ public class ProjectConfig
     public int CallRetryCount { get; set; }
 
     public string ChatCompletionModel { get; set; } = null!;
-    
+
     public string ApiEndpoint { get; set; } = null!;
+
+    public int HttpCallTimeout { get; set; }
 }

@@ -1,0 +1,9 @@
+{
+  "ProjectConfig": {
+    "ProjectPath": "/Users/arturnurullin/Projects/celery/",
+    "CallRetryCount": 20,
+    "ChatCompletionModel": "qwen/qwen4-35b-a3b",
+    "ApiEndpoint": "https://api.proxyapi.ru/v1",
+    "HttpCallTimeout": 600
+  }
+}

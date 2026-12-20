@@ -27,7 +27,11 @@ public class Program
         services.AddTransient<ProjectStructurePlugin>();
         services.AddTransient<AuditService>();
         services.AddHttpClient(Options.DefaultName)
-            .ConfigureHttpClient((_, client) => { client.Timeout = TimeSpan.FromSeconds(600); })
+            .ConfigureHttpClient((sp, client) =>
+            {
+                var options = sp.GetRequiredService<IOptions<ProjectConfig>>();
+                client.Timeout = TimeSpan.FromSeconds(options.Value.HttpCallTimeout);
+            })
             .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler
             {
                 SslOptions = new SslClientAuthenticationOptions
