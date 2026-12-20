@@ -15,8 +15,7 @@ using CodeReviewerAI;
 using CodeReviewerAI.Data;
 using CodeReviewerAI.Plugins;
 using Microsoft.Extensions.AI;
-using Microsoft.SemanticKernel.Connectors.Qdrant;
-using Microsoft.SemanticKernel.Embeddings;
+using CommunityToolkit.VectorData.Qdrant;
 using OpenAI;
 using Qdrant.Client;
 
@@ -83,15 +82,15 @@ public class Program
                 .AsIEmbeddingGenerator();
         });
 
+        services.AddTransient<ReviewSearchService>();
+        services.AddSingleton(new QdrantClient("localhost", 6334));
         services.AddQdrantVectorStore(optionsProvider: sp => new QdrantVectorStoreOptions
         {
             EmbeddingGenerator = sp.GetRequiredService<IEmbeddingGenerator<string, Embedding<float>>>()
         });
 
-        services.AddTransient<ReviewSearchService>();
-        services.AddSingleton(new QdrantClient("localhost", 6334));
-        services.AddQdrantVectorStore();
-        services.AddQdrantCollection<Guid, IssuePart>(name: "issue_parts",
+        services.AddQdrantCollection<Guid, IssuePart>(
+            name: "issue_parts",
             optionsProvider: sp => new QdrantCollectionOptions
             {
                 EmbeddingGenerator = sp.GetRequiredService<IEmbeddingGenerator<string, Embedding<float>>>()
